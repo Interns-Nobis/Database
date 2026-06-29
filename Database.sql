@@ -163,6 +163,19 @@ CREATE TABLE attendance_records(
         REFERENCES attendance_status(status_code)
 )
 
+--Candiates
+CREATE TABLE candidates (
+    candidate_id VARCHAR(10) PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    mobile VARCHAR(20),
+    dob DATE,
+    department VARCHAR(100),
+    designation VARCHAR(100),
+    status VARCHAR(50) DEFAULT 'Created',
+    remarks TEXT
+);
+
 
 
 -- for queries 
@@ -175,16 +188,6 @@ CREATE TABLE attendance_records(
 -- GROUP BY emp_id;
 
 --to drop all the tables 
-
-DROP TABLE present_address;
-DROP TABLE permanent_address;
-DROP TABLE banking_details;
-DROP TABLE misc;
-DROP TABLE employee_languages;
-DROP TABLE attendance_records;
-DROP TABLE attendance_status;
-DROP TABLE personal_details;
-
 
 -- ALTER TABLE leave_requests
 -- ADD emp_id INTEGER
